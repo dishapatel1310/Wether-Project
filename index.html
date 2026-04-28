@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather</title>
+
+</head>
+<style>
+    body {
+  font-family: Arial;
+  background: linear-gradient(45deg, #021526, #d8eaeb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: grey(135, 82, 125);
+  color: white;
+  padding: 20px;
+  border: solid  black;
+  border-radius: 15px;
+  text-align: center;
+  width: 300px;
+}
+
+input {
+  padding: 10px;
+  width: 70%;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+img {
+  width: 80px;
+}
+</style>
+<body>
+
+  <div class="container">
+    <h1>🌦️ Weather App</h1>
+
+    <input type="text" id="cityInput" placeholder="Enter city name">
+    <button onclick="getWeather()">Search</button>
+
+    <div id="weatherBox" class="hidden">
+      <h2 id="cityName"></h2>
+      <p id="temp"></p>
+      <p id="condition"></p>
+      <!-- <img id="icon" /> -->
+    </div>
+  </div>
+
+  <script>
+  async function getWeather() {
+  const city = document.getElementById("cityInput").value;
+
+  console.log("Clicked");
+
+  const apiKey = "0c94582f783d4dbc8f1104220262804";
+  const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&aqi=yes`;
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("API Error");
+    }
+
+    const data = await response.json();
+    console.log(data);
+
+    document.getElementById("weatherBox").classList.remove("hidden");
+
+    document.getElementById("cityName").innerText =
+      data.location.name + ", " + data.location.country;
+
+    document.getElementById("temp").innerText =
+      "Temperature: " + data.current.temp_c + "°C";
+
+    document.getElementById("condition").innerText =
+      "Condition: " + data.current.condition.text;
+
+    // document.getElementById("icon").src =
+    //   "https:" + data.current.condition.icon;
+
+  } catch (error) {
+    console.log(error);
+    alert("Something went wrong");
+  }
+}</script>
+</body>
+</html>
